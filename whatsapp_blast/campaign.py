@@ -124,6 +124,12 @@ def main(argv=None) -> int:
         print(f"  WARNING: {len(review)} ambiguous numbers will be SKIPPED on every step "
               f"unless you set assume_country_for_10_digit or overrides_csv in the config.")
 
+    min_targets = config.get("min_targets")
+    if min_targets and len(targets) < min_targets:
+        print(f"\nABORT: only {len(targets)} sendable leads, below min_targets={min_targets}. "
+              f"The sheet/tab or phone column is probably wrong -- nothing sent.", file=sys.stderr)
+        return 3
+
     call_steps = [s for s in steps if s["type"] == "call"]
     vapi_api_key = os.environ.get("VAPI_API_KEY")
     for s in call_steps:

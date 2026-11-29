@@ -38,6 +38,23 @@ def load_google_sheet(url_or_id: str, gid: str | None = None, timeout: int = 30)
     try:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
             text = resp.read().decode("utf-8-sig")
+    except urllib.error.URLError as e:
+        if isinstance(e, urllib.error.HTTPError) and e.code not in (403,):
+            raise RuntimeError(
+                f"Could not fetch sheet {sheet_id} ({e.code}). Make sure it's shared as "
+                f"'Anyone with the link can view'."
+            )
+        # The /export endpoint 307-redirects to a *.googleusercontent.com host, which a
+        # restricted network (e.g. a sandbox proxy allowing only docs.google.com) can block.
+        # The gviz endpoint serves the same tab's CSV directly from docs.google.com.
+        gviz_url = (f"https://docs.google.com/spreadsheets/d/{sheet_id}/gviz/tq"
+                    f"?tqx=out:csv&headers=1&gid={resolved_gid}")
+        print(f"  (export endpoint unreachable: {e}; falling back to gviz CSV)")
+        req = urllib.request.Request(gviz_url, headers={"User-Agent": "whatsapp-blast/0.1"})
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            text = resp.read().decode("utf-8-sig")
+        if not text.strip():
+            raise RuntimeError(f"Sheet {sheet_id} tab gid={resolved_gid} returned no rows via gviz.")
     except urllib.error.HTTPError as e:
         raise RuntimeError(
             f"Could not fetch sheet {sheet_id} ({e.code}). Make sure it's shared as "

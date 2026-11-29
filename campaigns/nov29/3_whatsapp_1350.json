@@ -1,0 +1,15 @@
+{
+  "webinar_start": "2026-11-29T14:00:00-05:00",
+  "sheet_url": "https://docs.google.com/spreadsheets/d/17o1MIhtgD3L2UWblETwTqT_7ks-T0T1EpsNsLrCShhI/edit",
+  "gid": "775174405",
+  "assume_country_for_10_digit": "1",
+  "min_targets": 850,
+  "steps": [
+    {
+      "type": "whatsapp",
+      "offset_minutes": -10,
+      "from": "whatsapp:+15559157609",
+      "content_sid": "HX17ca59a18bdd171994165c146ce286b0"
+    }
+  ]
+}
