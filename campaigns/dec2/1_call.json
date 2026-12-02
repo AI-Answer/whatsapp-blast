@@ -1,0 +1,17 @@
+{
+  "webinar_start": "2026-12-02T13:00:00-05:00",
+  "sheet_url": "https://docs.google.com/spreadsheets/d/17o1MIhtgD3L2UWblETwTqT_7ks-T0T1EpsNsLrCShhI/edit",
+  "gid": "999578210",
+  "assume_country_for_10_digit": "1",
+  "min_targets": 650,
+  "steps": [
+    {
+      "type": "call",
+      "offset_minutes": -120,
+      "provider": "vapi",
+      "assistant_id": "f20a9f62-a21f-49c9-9e9e-95e9501bb09d",
+      "phone_number_id": "985b1809-a3ea-4459-a7dd-0d0acb0767d0",
+      "concurrency": 10
+    }
+  ]
+}

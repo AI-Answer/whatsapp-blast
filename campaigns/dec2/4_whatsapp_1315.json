@@ -1,0 +1,15 @@
+{
+  "webinar_start": "2026-12-02T13:00:00-05:00",
+  "sheet_url": "https://docs.google.com/spreadsheets/d/17o1MIhtgD3L2UWblETwTqT_7ks-T0T1EpsNsLrCShhI/edit",
+  "gid": "999578210",
+  "assume_country_for_10_digit": "1",
+  "min_targets": 650,
+  "steps": [
+    {
+      "type": "whatsapp",
+      "offset_minutes": 15,
+      "from": "whatsapp:+15559157609",
+      "content_sid": "HX192e004c114849df61d336b53f0901fb"
+    }
+  ]
+}

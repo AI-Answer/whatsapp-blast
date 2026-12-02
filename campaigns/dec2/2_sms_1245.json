@@ -1,0 +1,17 @@
+{
+  "webinar_start": "2026-12-02T13:00:00-05:00",
+  "sheet_url": "https://docs.google.com/spreadsheets/d/17o1MIhtgD3L2UWblETwTqT_7ks-T0T1EpsNsLrCShhI/edit",
+  "gid": "999578210",
+  "assume_country_for_10_digit": "1",
+  "min_targets": 650,
+  "steps": [
+    {
+      "type": "sms",
+      "offset_minutes": -15,
+      "from": "+19163983595",
+      "rate": 60,
+      "workers": 2,
+      "message": "Hi {First Name}, the AI Business Bootcamp starts at 1:00 PM ET (in 15 min). Join here: {Join URL}"
+    }
+  ]
+}
