@@ -164,7 +164,11 @@ def main(argv=None) -> int:
                 print(f"\n[call] SKIPPED: provider={s.get('provider')!r} is not implemented "
                       f"(only 'vapi' is wired in). This is a real gap, not a silent failure.")
                 continue
-            customers = targets_to_vapi_customers(targets, name_column=name_col)
+            extra = None
+            if s.get("assistant_overrides_file"):
+                with open(s["assistant_overrides_file"]) as f:
+                    extra = json.load(f)
+            customers = targets_to_vapi_customers(targets, name_column=name_col, extra_overrides=extra)
             campaign_label = f"{os.path.splitext(os.path.basename(args.config))[0]} {s['type']}_{s['offset_minutes']:+d}"
             print(f"\n[call] Launching Vapi campaign '{campaign_label}' for {len(customers)} contacts...")
             try:

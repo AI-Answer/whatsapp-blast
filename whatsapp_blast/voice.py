@@ -31,7 +31,8 @@ class VapiError(Exception):
     pass
 
 
-def targets_to_vapi_customers(targets: list[tuple[str, dict]], name_column: str | None = None) -> list[dict]:
+def targets_to_vapi_customers(targets: list[tuple[str, dict]], name_column: str | None = None,
+                              extra_overrides: dict | None = None) -> list[dict]:
     """targets: the same [(e164_number, row_dict)] list normalize/classify produces."""
     customers = []
     for number, row in targets:
@@ -42,7 +43,9 @@ def targets_to_vapi_customers(targets: list[tuple[str, dict]], name_column: str 
         customers.append({
             "number": number,
             "name": contact_name,
-            "assistantOverrides": {"variableValues": variables},
+            # extra_overrides (e.g. a per-event model prompt / voicemailMessage) are applied
+            # per call only; the saved Vapi assistant itself is never modified.
+            "assistantOverrides": {**(extra_overrides or {}), "variableValues": variables},
         })
     return customers
 
